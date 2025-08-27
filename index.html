@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Portfolio Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+            color: maroon;
+        }
+        .form-container, .portfolio {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            width: 80%;
+            max-width: 600px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: maroon;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkred;
+        }
+        .portfolio-section {
+            margin-bottom: 15px;
+        }
+        .counter {
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Portfolio Generator</h1>
+
+
+    <div class="form-container">
+        <h2>Enter Your Details</h2>
+        <form id="portfolioForm">
+            <label>Name:</label>
+            <input type="text" id="name" required>
+
+
+            <label>Age:</label>
+            <input type="number" id="age" required>
+
+
+            <label>Skills:</label>
+            <textarea id="skills" placeholder="Eg: HTML, CSS, Python"></textarea>
+
+
+            <label>Projects:</label>
+            <textarea id="projects" placeholder="Eg: Portfolio Website, Event Management System"></textarea>
+
+
+            <label>Extra Curricular Activities:</label>
+            <textarea id="activities" placeholder="Eg: Drawing, Sports, Yoga"></textarea>
+
+
+            <label>Contact Info:</label>
+            <input type="text" id="contact" placeholder="Eg: email or phone">
+
+
+            <button type="button" onclick="generatePortfolio()">Generate Portfolio</button>
+        </form>
+    </div>
+
+
+    <div class="portfolio" id="portfolioOutput" style="display:none;">
+        <h2>My Portfolio</h2>
+        <div class="portfolio-section"><strong>Name:</strong> <span id="outName"></span></div>
+        <div class="portfolio-section"><strong>Age:</strong> <span id="outAge"></span></div>
+        <div class="portfolio-section"><strong>Skills:</strong> <span id="outSkills"></span></div>
+        <div class="portfolio-section"><strong>Projects:</strong> <span id="outProjects"></span></div>
+        <div class="portfolio-section"><strong>Extra Curricular Activities:</strong> <span id="outActivities"></span></div>
+        <div class="portfolio-section"><strong>Contact:</strong> <span id="outContact"></span></div>
+    </div>
+
+
+    <!-- Visitor Counter -->
+    <div class="counter">
+        <h3>Visitors:</h3>
+        <img src="https://visitor-badge.laobi.icu/badge?page_id=saivarshinipodagatlapalli.portfolio-generator" alt="visitor counter"/>
+    </div>
+
+
+    <script>
+        function generatePortfolio() {
+            document.getElementById("portfolioOutput").style.display = "block";
+            document.getElementById("outName").innerText = document.getElementById("name").value;
+            document.getElementById("outAge").innerText = document.getElementById("age").value;
+            document.getElementById("outSkills").innerText = document.getElementById("skills").value;
+            document.getElementById("outProjects").innerText = document.getElementById("projects").value;
+            document.getElementById("outActivities").innerText = document.getElementById("activities").value;
+            document.getElementById("outContact").innerText = document.getElementById("contact").value;
+        }
+    </script>
+</body>
+</html>
